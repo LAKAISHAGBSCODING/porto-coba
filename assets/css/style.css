@@ -1,0 +1,174 @@
+:root{
+  --stroke: rgba(255,255,255,0.12);
+  --stroke2: rgba(255,255,255,0.18);
+  --cardA: rgba(255,255,255,0.07);
+  --cardB: rgba(255,255,255,0.04);
+  --blue: rgba(59,130,246,1);
+}
+
+/* Background with stronger blue glow */
+body{
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(59,130,246,0.22), transparent 60%),
+    radial-gradient(900px 520px at 90% 10%, rgba(59,130,246,0.14), transparent 60%),
+    radial-gradient(1200px 720px at 50% 120%, rgba(59,130,246,0.12), transparent 60%),
+    #09090b;
+}
+
+/* Subtle noise layer (cheap but effective) */
+body:before{
+  content:"";
+  position: fixed; inset:0;
+  pointer-events:none;
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* Glass */
+.glass{
+  background: linear-gradient(180deg, var(--cardA), var(--cardB));
+  border: 1px solid var(--stroke);
+  box-shadow: 0 20px 70px rgba(0,0,0,0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Hover lift */
+.card-hover{
+  transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+}
+.card-hover:hover{
+  transform: translateY(-4px);
+  border-color: var(--stroke2);
+}
+
+/* Chips */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  border:1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  padding:.5rem .75rem;
+  border-radius:999px;
+  color: rgba(255,255,255,0.78);
+  font-size:.85rem;
+  transition: 180ms ease;
+}
+.chip:hover{
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-1px);
+}
+
+/* Nav */
+.navlink{
+  font-size:.9rem;
+  padding:.5rem .75rem;
+  border-radius: 1rem;
+  color: rgba(255,255,255,0.70);
+  transition: 180ms ease;
+  border: 1px solid transparent;
+}
+.navlink:hover{
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.10);
+}
+.navlink--active{
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
+  box-shadow: 0 0 0 1px rgba(59,130,246,0.24) inset;
+}
+
+/* ===== iPhone-like page transitions ===== */
+/* wrapper */
+.page{
+  position: relative;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0px);
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms cubic-bezier(.2,.9,.2,1), filter 420ms cubic-bezier(.2,.9,.2,1);
+  will-change: transform, opacity, filter;
+}
+
+/* entering like iOS push */
+.page.is-entering{
+  opacity: 0;
+  transform: translateX(18px) scale(0.985);
+  filter: blur(2px);
+}
+
+/* leaving like iOS push */
+.page.is-leaving{
+  opacity: 0;
+  transform: translateX(-18px) scale(0.985);
+  filter: blur(2px);
+}
+
+/* iOS "card edge" shadow feel */
+.page:after{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events:none;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(.2,.9,.2,1);
+  background: linear-gradient(90deg, rgba(0,0,0,0.10), transparent 18%, transparent 82%, rgba(0,0,0,0.10));
+}
+.page.is-entering:after,
+.page.is-leaving:after{
+  opacity: 1;
+}
+
+/* Hero glow behind name */
+.hero-glow{
+  position: relative;
+}
+.hero-glow:before{
+  content:"";
+  position:absolute;
+  inset:-40px -30px -40px -30px;
+  z-index:-1;
+  background:
+    radial-gradient(420px 240px at 35% 30%, rgba(59,130,246,0.35), transparent 60%),
+    radial-gradient(380px 220px at 70% 60%, rgba(59,130,246,0.18), transparent 62%);
+  filter: blur(2px);
+  opacity: .85;
+}
+
+/* Button glow */
+.btn-glow{
+  box-shadow:
+    0 14px 40px rgba(59,130,246,0.18),
+    0 0 0 1px rgba(59,130,246,0.18) inset;
+}
+
+/* Soft divider */
+.hr-soft{
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
+
+/* Modal (tetap buat Work) */
+.modal-backdrop{
+  position: fixed; inset:0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+  z-index: 60;
+}
+.modal-backdrop.show{ display:flex; }
+.modal{
+  width: min(760px, 100%);
+  border: 1px solid rgba(255,255,255,0.14);
+  background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+  padding: 18px;
+}
